@@ -23,8 +23,8 @@ def download_youtube_audio(url :str) ->str:
         info = ydl.extract_info(url, download=True)
         filename = ydl.prepare_filename(info).replace(".webm", ".wav").replace(".m4a", ".wav")
     return filename
-data=download_youtube_audio("https://youtu.be/rwF-X5STYks?si=4TNba507POd8fkRo")
 
+data=download_youtube_audio("https://youtu.be/oZ-w0kOpylw?si=qCmtDAsStYmm1KFz")
     
 def convert_to_wav(input_path: str) -> str:
     """Convert any audio/video file to WAV format using pydub."""
@@ -33,5 +33,19 @@ def convert_to_wav(input_path: str) -> str:
     audio = audio.set_channels(1).set_frame_rate(16000) #16khz
     audio.export(output_path, format="wav")
     return output_path
+data_final=convert_to_wav(data)
 
-print(convert_to_wav(data))
+def audio_chunk(wav_path:str,chunk_minutes:int=10)->list:
+    audio=AudioSegment.from_wav(wav_path)
+    chunk_ms=chunk_minutes*60000
+    chunks=[]
+    for i,start in enumerate(range(0,len(audio),chunk_ms)):
+        chunk=audio[start:start+chunk_ms]
+        chunk_path=f"{wav_path}_chunk_{i}.wav"
+        chunks.append(chunk_path)
+        chunk.export(chunk_path,format="wav")
+
+    return chunks
+    
+audio_chunk(data_final,10)
+
