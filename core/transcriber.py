@@ -17,7 +17,7 @@ def load_model():
 def transcribe_chunk(chunk_path:str,translate:bool=False)->str:
     model=load_model()
     task="translate" if translate else "transcribe"
-    result=model.transcribe(chunk_path,task=task,fp16=False)
+    result=model.transcribe(chunk_path,task=task)
     return result["text"]
 
 def transcribe_all(chunks:list,translate:bool=False)->str:
