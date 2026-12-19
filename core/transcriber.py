@@ -11,4 +11,13 @@ def load_model():
         _model=whisper.load_model(WHISPER_MODEL)
         print("Model succesfully loaded")
     return _model
-print(load_model())
+# print(load_model())
+
+
+def transcribe_chunk(chunk_path:str,translate:bool=False)->str:
+    model=load_model()
+    task="translate" if translate else "transcribe"
+    result=model.transcribe(chunk_path,task=task)
+    return result["text"]
+
+
