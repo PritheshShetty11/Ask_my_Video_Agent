@@ -1,6 +1,14 @@
+from dotenv import load_dotenv
+load_dotenv()
 from core.transcriber import transcribe_all
 from utils.audio_processor import process_input
-source="https://youtu.be/uMzUB89uSxU?si=wviVp-Dpr_xC13ye"
+import os
+
+
+print("KEY loaded :",os.getenv("SARVAM_API_KEY"))
+print("CWD:",os.getcwd())
+source="https://youtu.be/ZoIuFHw5JLw?si=moHkYMZRrmTBuku4"
+language="hinglish"
 chunks=process_input(source)
-text=transcribe_all(chunks)
-print(text)
+transcript=transcribe_all(chunks,language=language)
+print(transcript)
