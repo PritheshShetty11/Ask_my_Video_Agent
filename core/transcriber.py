@@ -113,9 +113,7 @@ def transcribe_all(chunks: list, language: str = "english") -> str:
     for i, chunk in enumerate(chunks):  
 
         print(f"Transcribing chunk {i + 1}/{len(chunks)}...")
-
         text = transcribe_chunk(chunk, language=language)  
-
         full_transcript += text + " "  
 
     print("Transcription complete.")
