@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AskMyVideo: process a video</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<main class="wrap narrow">
+  <h1>Let's understand your video.</h1>
+  <form id="form" class="card" novalidate>
+    <div class="seg" id="modes">
+      <button type="button" class="on" data-mode="url">YouTube URL</button>
+      <button type="button" data-mode="file">File upload</button>
+    </div>
+    <div id="urlBox"><label for="url">YouTube link</label>
+      <input id="url" type="url" placeholder="https://www.youtube.com/watch?v=..."></div>
+    <label id="drop" class="drop" hidden>
+      <span id="fileName">Drag a file here, or click to choose</span>
+      <small>{{ accept }}</small>
+      <input id="file" type="file" accept="{{ accept }}" class="sr">
+    </label>
+    <label for="language">Language</label>
+    <select id="language"><option value="english">English</option><option value="hinglish">Hinglish</option></select>
+    <button class="btn" id="submit">Process Video</button>
+    <p id="progress" class="progress" role="status" hidden></p>
+    <p id="error" class="error" role="alert" hidden></p>
+  </form>
+
+  <section id="results" hidden>
+    <h2 id="title"></h2>
+    <div class="seg" id="tabs">
+      <button class="on" data-tab="transcriptTab">Transcription</button>
+      <button data-tab="summaryTab">Summary</button>
+      <button data-tab="chatTab">Chat with your video</button>
+    </div>
+    <div id="transcriptTab" class="card panel">
+      <div class="actions"><button data-copy="transcript">Copy Transcript</button><button id="download">Download Transcript</button></div>
+      <div id="transcript" class="scroll text"></div>
+    </div>
+    <div id="summaryTab" class="card panel" hidden>
+      <div class="actions"><button data-copy="summary">Copy Summary</button></div>
+      <div id="summary"></div>
+      <h3>Action items</h3><div id="action_items"></div>
+      <h3>Key decisions</h3><div id="key_decisions"></div>
+      <h3>Open questions</h3><div id="open_questions"></div>
+    </div>
+    <div id="chatTab" class="card panel" hidden>
+      <div id="chat" class="scroll chat" aria-live="polite"><p class="bubble">Ask me anything about this video.</p></div>
+      <form id="ask"><input id="question" aria-label="Your question" placeholder="Ask a question" autocomplete="off"><button class="btn">Ask</button></form>
+    </div>
+  </section>
+</main>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

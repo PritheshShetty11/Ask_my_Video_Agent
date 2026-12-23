@@ -1,0 +1,55 @@
+:root{--ink:#14213d;--muted:#56607a;--blue:#4044c9;--tint:#ecedfb;--bg:#f7f8fb;--line:#e1e4ee}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+[hidden]{display:none!important}
+.wrap{max-width:1080px;margin:auto;padding:24px 20px 80px}
+.narrow{max-width:780px}
+h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.1;letter-spacing:-.03em;margin:.3em 0 .6em}
+.narrow h1{font-size:clamp(1.7rem,4vw,2.4rem)}
+h2{margin:0 0 20px;letter-spacing:-.02em}
+section{margin-top:88px}
+#results{margin-top:40px}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;min-height:80vh;margin:0}
+.brand{font-weight:700;color:var(--blue);font-size:1.2rem;margin:0}
+.lead,.card p{color:var(--muted)}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px}
+.btn{display:inline-block;background:var(--blue);color:#fff;border:0;border-radius:10px;padding:12px 28px;font:600 1rem inherit;font-family:inherit;text-decoration:none;cursor:pointer;transition:background .2s}
+.btn:hover{background:#3033a3}
+.btn:disabled{opacity:.5;cursor:wait}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,.drop:focus-within{outline:3px solid #9a9cf0;outline-offset:2px}
+.mock{box-shadow:0 24px 48px -24px #14213d40}
+.mock i{display:block;height:10px;background:var(--line);border-radius:5px;margin:14px 0}
+.mock .short{width:60%}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.card h3{margin:0 0 6px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;padding:0;list-style:none;counter-reset:s}
+.steps li{counter-increment:s;border-top:2px solid var(--blue);padding-top:12px}
+.steps li::before{content:counter(s);display:block;font-size:2rem;font-weight:700;color:var(--blue)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;padding:0;list-style:none}
+.chips li{background:var(--tint);padding:6px 16px;border-radius:99px}
+.cta{text-align:center;padding:48px 24px}
+.seg{display:inline-flex;flex-wrap:wrap;gap:4px;background:var(--tint);border-radius:12px;padding:4px;margin-bottom:16px}
+.seg>*{border:0;background:none;color:var(--ink);font:inherit;padding:6px 14px;border-radius:9px;cursor:pointer}
+.seg .on{background:#fff;color:var(--blue);font-weight:600}
+label{display:block;font-weight:600;margin-top:8px}
+input,select{width:100%;font:inherit;color:var(--ink);padding:11px 12px;border:1px solid var(--line);border-radius:10px;background:#fff;margin:6px 0 12px}
+select{max-width:220px;display:block}
+.drop{border:2px dashed #b9bde8;border-radius:12px;text-align:center;padding:36px 16px;margin-bottom:16px;cursor:pointer}
+.drop.over{background:var(--tint)}
+.drop small{display:block;font-weight:400;color:var(--muted)}
+.sr{position:absolute;opacity:0;width:1px;height:1px}
+.progress::before{content:"";display:inline-block;width:14px;height:14px;margin-right:10px;border:2px solid var(--blue);border-right-color:transparent;border-radius:50%;animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.card .error,.error{color:#b42318}
+.actions{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+.actions button{background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px 12px;color:var(--blue);cursor:pointer}
+.scroll{max-height:420px;overflow:auto}
+.text{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:12px}
+.chat{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.card .bubble,.bubble{align-self:flex-start;max-width:85%;width:fit-content;background:var(--tint);color:var(--ink);padding:10px 14px;border-radius:14px;margin:0;white-space:pre-wrap}
+.card .bubble.user,.bubble.user{align-self:flex-end;margin-left:auto;background:var(--blue);color:#fff}
+.mock .bubble{margin-top:10px}.mock .bubble.user{margin-left:auto}
+#ask{display:flex;gap:8px}#ask input{margin:0}
+@media(max-width:760px){.hero{grid-template-columns:1fr;min-height:0}section{margin-top:56px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.progress::before{animation:none}}

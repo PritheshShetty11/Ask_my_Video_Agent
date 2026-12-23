@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AskMyVideo</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <p class="brand">AskMyVideo</p>
+      <h1>Your Partner for Meeting Intelligence.</h1>
+      <p class="lead">Turn YouTube videos and audio or video files into knowledge you can search, summarize and question.</p>
+      <a class="btn" href="/app">Try Now</a>
+    </div>
+    <div class="card mock" aria-label="Illustration of the app">
+      <div class="seg"><span class="on">Transcription</span><span>Summary</span><span>Chat</span></div>
+      <i></i><i></i><i class="short"></i>
+      <p class="bubble user">What did we decide?</p>
+      <p class="bubble">Answers come from your video’s own transcript.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>What you get</h2>
+    <div class="grid">
+      <article class="card"><h3>AI-powered transcription</h3><p>Convert video and audio content into text.</p></article>
+      <article class="card"><h3>AI summarization</h3><p>Get concise summaries of long content.</p></article>
+      <article class="card"><h3>Multilingual support</h3><p>Transcribe in English or Hinglish.</p></article>
+      <article class="card"><h3>Chat with your video</h3><p>Ask questions and get answers based on what was said.</p></article>
+      <article class="card"><h3>Information extraction</h3><p>Find action items, key decisions and open questions.</p></article>
+    </div>
+  </section>
+
+  <section>
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li>Upload a video or paste a YouTube link.</li>
+      <li>Select the language and let AI process the content.</li>
+      <li>Read the transcript and summary, or chat with your video.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Built with</h2>
+    <ul class="chips">{% for t in tech %}<li>{{ t }}</li>{% endfor %}</ul>
+  </section>
+
+  <section class="card cta">
+    <h2>Ask your next video a question</h2>
+    <a class="btn" href="/app">Try Now</a>
+  </section>
+</main>
+</body>
+</html>
