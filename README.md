@@ -1,36 +1,65 @@
-# AI Meeting Assistant 🎙️
+# AskMyVideo 
 
-An AI-powered meeting assistant that converts YouTube videos and local audio/video files into transcripts, generates meeting summaries, extracts action items and key decisions, and allows users to interact with meeting content through a Retrieval-Augmented Generation (RAG) system.
+**Turn your meetings into searchable knowledge.**
 
-The project combines speech-to-text models, Large Language Models (LLMs), vector databases, and semantic search to make meeting information easier to understand and access.
+AI Meeting Assistant converts meeting recordings and YouTube videos into structured, searchable information. It transcribes conversations, generates summaries, extracts important details, and lets you ask questions about the meeting using AI-powered Retrieval-Augmented Generation (RAG).
 
-## ✨ Features
+##  Features
 
-- **Audio and Video Input:** Accepts YouTube URLs and local audio/video files.
-- **Audio Processing:** Converts audio into WAV format and splits long recordings into smaller chunks.
-- **Multilingual Transcription:** Uses OpenAI Whisper for transcription and Sarvam AI for Hinglish audio transcription with English translation.
-- **AI Meeting Summary:** Generates concise and structured meeting summaries using Mistral AI.
-- **Automatic Title Generation:** Generates professional meeting titles based on the transcript.
-- **Action Item Extraction:** Identifies tasks, responsible persons, and deadlines.
-- **Key Decision Extraction:** Extracts important decisions made during meetings.
-- **Open Question Detection:** Identifies unresolved questions and topics requiring follow-up.
-- **Chat with Meetings (RAG):** Allows users to ask questions about meeting content and receive context-based answers.
+- **YouTube Support:** Process audio from YouTube videos using a URL.
+- **File Upload:** Upload local audio and video recordings.
+- **Audio Processing:** Convert audio formats and split long recordings into manageable chunks using FFmpeg and Pydub.
+- **Speech-to-Text:** Generate English transcripts using locally running OpenAI Whisper.
+- **Multilingual Transcription:** Support Hinglish transcription using Sarvam AI, with English translation.
+- **AI-Powered Summarization:** Generate concise and structured meeting summaries.
+- **Automatic Title Generation:** Generate meaningful titles based on meeting content.
+- **Action Item Extraction:** Identify tasks and follow-up activities discussed during meetings.
+- **Key Decision Extraction:** Highlight important decisions made during discussions.
+- **Open Question Detection:** Identify unresolved questions and discussion points.
+- **AI Meeting Chat:** Ask questions about the meeting and receive context-aware answers using RAG.
+- **Vector Search:** Retrieve relevant transcript sections using semantic similarity.
 
-## 🛠️ Tech Stack
+##  Tech Stack
 
 | Technology | Purpose |
 |---|---|
 | Python | Core programming language |
+| Streamlit | User interface |
 | yt-dlp | YouTube audio downloading |
-| FFmpeg | Audio processing and conversion |
+| FFmpeg | Audio conversion and processing |
 | Pydub | Audio manipulation and chunking |
-| OpenAI Whisper | Speech-to-text transcription |
-| Sarvam AI | Hinglish speech-to-text translation |
-| Mistral AI | Summarization, title generation and information extraction |
-| LangChain | LLM orchestration and RAG pipelines |
-| Hugging Face | Text embedding generation |
+| OpenAI Whisper | Local speech-to-text transcription |
+| Sarvam AI | Hinglish transcription and English translation |
+| OpenAI API | Meeting summaries, title generation, information extraction and AI responses |
+| LangChain | LLM orchestration and RAG pipeline |
+| Sentence Transformers | Text embedding generation |
+| all-MiniLM-L6-v2 | Embedding model |
 | ChromaDB | Vector storage and similarity search |
-| Sentence Transformers | Text embeddings using all-MiniLM-L6-v2 |
+| LangChain Chroma | ChromaDB integration |
+| FPDF2 | PDF report generation |
+
+##  How It Works
+
+1. **Input:** Provide a YouTube URL or upload an audio/video recording.
+2. **Audio Extraction:** Extract and convert the audio into WAV format.
+3. **Audio Chunking:** Split longer recordings into smaller audio segments.
+4. **Transcription:** Generate the transcript using Whisper or Sarvam AI, depending on the selected language.
+5. **Information Extraction:** Use OpenAI to generate a meeting title, summary, action items, key decisions and open questions.
+6. **Text Embeddings:** Convert transcript chunks into vector embeddings using Sentence Transformers.
+7. **Vector Storage:** Store embeddings in ChromaDB.
+8. **AI Chat:** Retrieve relevant transcript chunks and use OpenAI to generate answers based on the meeting context.
+9. **Export:** Generate downloadable meeting reports in supported formats.
+
+##  RAG Architecture
+
+The application uses Retrieval-Augmented Generation (RAG) to answer questions based on meeting transcripts.
+
+- Transcript is divided into smaller text chunks.
+- Each chunk is converted into an embedding using `all-MiniLM-L6-v2`.
+- Embeddings are stored in ChromaDB.
+- When a user asks a question, relevant chunks are retrieved through similarity search.
+- Retrieved context is passed to the OpenAI API along with the question.
+- The model generates a context-aware response based on the retrieved meeting content.
 
 ## 📂 Project Structure
 
@@ -38,25 +67,28 @@ The project combines speech-to-text models, Large Language Models (LLMs), vector
 AI-Meeting-Assistant/
 │
 ├── core/
-│   ├── transcriber.py       # Audio transcription using Whisper and Sarvam
-│   ├── sammarize.py         # Meeting summary and title generation
-│   ├── exactor.py           # Action items, decisions and questions
-│   ├── rag_engine.py        # RAG pipeline and meeting Q&A
-│   └── vector_store.py      # Embeddings and ChromaDB operations
+│   ├── transcriber.py
+│   ├── summarizer.py
+│   ├── extractor.py
+│   ├── rag_engine.py
+│   └── vector_store.py
 │
 ├── utils/
-│   └── audio_processor.py   # Audio downloading, conversion and chunking
+│   └── audio_processor.py
 │
-├── downloads/               # Downloaded and processed audio files
-├── vector_db/               # Persistent ChromaDB storage
+├── downloads/
+├── vector_db/
 │
-├── main.py                  # Main application entry point
-├── requirements.txt         # Python dependencies
-├── .env                     # API keys and environment variables
+├── app.py
+├── requirements.txt
+├── .env
+├── .gitignore
 └── README.md
 ```
 
-## ⚙️ Installation and Setup
+*Note: Update the structure above to match your actual project folders and filenames.*
+
+##  Installation and Setup
 
 ### 1. Clone the Repository
 
@@ -71,18 +103,16 @@ cd AI-Meeting-Assistant
 python -m venv venv
 ```
 
-Activate the environment:
+Activate it:
 
-**Windows (PowerShell):**
-
-```powershell
-.\venv\Scripts\Activate.ps1
+**Windows:**
+```bash
+venv\Scripts\activate
 ```
 
-**Windows (Git Bash):**
-
+**Linux / macOS:**
 ```bash
-source venv/Scripts/activate
+source venv/bin/activate
 ```
 
 ### 3. Install Dependencies
@@ -93,20 +123,24 @@ pip install -r requirements.txt
 
 ### 4. Install FFmpeg
 
-FFmpeg is required for audio conversion and processing.
+FFmpeg is required for audio extraction and conversion.
 
 Download it from:
 
 https://ffmpeg.org/download.html
 
-Make sure FFmpeg is added to your system PATH.
+Add FFmpeg to your system PATH and verify the installation:
+
+```bash
+ffmpeg -version
+```
 
 ### 5. Configure Environment Variables
 
-Create a `.env` file in the root directory:
+Create a `.env` file in the project root directory:
 
 ```env
-MISTRAL_API_KEY=your_mistral_api_key
+OPENAI_API_KEY=your_openai_api_key
 SARVAM_API_KEY=your_sarvam_api_key
 
 WHISPER_MODEL=small
@@ -115,99 +149,37 @@ SARVAM_STT_MODEL=saaras:v2.5
 
 Replace the placeholder values with your actual API keys.
 
-**Note:** Never upload your `.env` file or expose your API keys publicly.
+**Important:** Never commit your `.env` file or expose your API keys publicly.
 
-## 🚀 Running the Project
-
-Run the main Python file:
+### 6. Run the Application
 
 ```bash
-python main.py
+streamlit run app.py
 ```
 
-Enter a YouTube URL or the path to a local audio/video file when prompted.
+The application will open in your browser.
 
-Select the transcription language:
+##  Requirements
 
-- `english` – Uses OpenAI Whisper for transcription.
-- `hinglish` – Uses Sarvam AI for transcription and English translation.
+- Python 3.10 or above
+- FFmpeg installed and configured in PATH
+- OpenAI API key
+- Sarvam AI API key (for Hinglish transcription)
+- Internet connection for API calls and YouTube downloads
 
-## 🔄 Application Workflow
+**Note:** Whisper and the embedding model run locally, so sufficient RAM and processing resources are recommended.
 
-```text
-       YouTube URL / Local Audio or Video
-                     |
-                     v
-              Audio Processing
-                     |
-          Download / Convert to WAV
-                     |
-                     v
-                Audio Chunking
-                     |
-                     v
-              Speech Transcription
-               /             \
-          Whisper           Sarvam AI
-               \             /
-                     |
-                     v
-                Full Transcript
-                     |
-          +----------+-----------+
-          |          |           |
-          v          v           v
-       Generate   Generate    Extract Action
-        Title      Summary       Items
-          |          |           |
-          +----------+-----------+
-                     |
-              Extract Decisions
-                     |
-              Extract Questions
-                     |
-                     v
-              Build Vector Store
-                     |
-                     v
-                RAG Pipeline
-                     |
-                     v
-             Chat with Meeting
-```
+##  Future Improvements
 
-## 💬 Chat with Your Meeting
+- Speaker identification and diarization.
+- Real-time meeting transcription.
+- Support for additional regional languages.
+- Meeting history and searchable archives.
+- Improved processing speed and caching.
+- More export formats and detailed meeting reports.
 
-The project uses Retrieval-Augmented Generation (RAG) to answer questions based on the meeting transcript.
-
-The transcript is split into smaller chunks, converted into vector embeddings using `all-MiniLM-L6-v2`, and stored in ChromaDB.
-
-When a user asks a question:
-
-1. The question is used to retrieve the most relevant transcript chunks.
-2. The retrieved context is passed to the Mistral AI model.
-3. The model generates an answer based on the meeting transcript.
-
-Example questions:
-
-- What were the main topics discussed?
-- Who is responsible for the assigned tasks?
-- What decisions were made during the meeting?
-- What questions are still unresolved?
-
-The RAG prompt instructs the model to respond when information is unavailable in the transcript rather than inventing an answer.
-
-## 📌 Future Scope
-
-- Develop an interactive web interface using Streamlit.
-- Support real-time meeting transcription.
-- Add speaker identification and diarization.
-- Export meeting summaries and action items as PDF documents.
-- Improve meeting search and conversation history management.
-
-## 👨‍💻 Author
+##  Author
 
 **Prithesh R Shetty**
 
-[GitHub](https://github.com/PritheshShetty11)
-
+GitHub: [PritheshShetty11](https://github.com/PritheshShetty11)
