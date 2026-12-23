@@ -35,3 +35,8 @@ fpdf2>=2.8.0
 
 # --- Config / env handling ---
 python-dotenv>=1.0.0
+
+
+
+flask>=3.0
+python-dotenv
