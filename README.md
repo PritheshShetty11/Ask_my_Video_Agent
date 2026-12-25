@@ -154,8 +154,10 @@ Replace the placeholder values with your actual API keys.
 ### 6. Run the Application
 
 ```bash
-streamlit run app.py
+python app.py
 ```
+
+The application will start locally. Open the URL displayed in your terminal (usually `http://127.0.0.1:5000`) in your browser.
 
 The application will open in your browser.
 
