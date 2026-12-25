@@ -173,8 +173,6 @@ The application will open in your browser.
 
 ##  Future Improvements
 
-- Speaker identification and diarization.
-- Real-time meeting transcription.
 - Support for additional regional languages.
 - Meeting history and searchable archives.
 - Improved processing speed and caching.
