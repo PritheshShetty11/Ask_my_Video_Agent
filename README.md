@@ -24,7 +24,7 @@ AI Meeting Assistant converts meeting recordings and YouTube videos into structu
 | Technology | Purpose |
 |---|---|
 | Python | Core programming language |
-| Streamlit | User interface |
+| Flask | Web application framework and user interface |
 | yt-dlp | YouTube audio downloading |
 | FFmpeg | Audio conversion and processing |
 | Pydub | Audio manipulation and chunking |
